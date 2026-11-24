@@ -1,0 +1,83 @@
+# Local build of the ChangedRuby/midnight-cli fork (Caelestia CLI fork).
+# Not published to the AUR: build it with scripts/update-cli.sh.
+# Maintainer: ChangedRuby
+#
+# Unlike the AUR midnight-cli-git package this has no .install hook, so it
+# installs on CachyOS without any prompt.
+
+pkgname='midnight-cli-ruby-git'
+_pkgname='midnight-cli'
+pkgver=r0.0000000
+pkgrel=1
+pkgdesc="ChangedRuby's maintained fork of the MiDnight/Caelestia CLI"
+arch=('any')
+url='https://github.com/ChangedRuby/midnight-cli'
+license=('GPL-3.0-only')
+
+depends=(
+    'python'
+    'python-pillow'
+    'python-materialyoucolor'
+    'libnotify'
+    'swappy'
+    'grim'
+    'dart-sass'
+    'wl-clipboard'
+    'slurp'
+    'gpu-screen-recorder'
+    'dconf'
+    'cliphist'
+    'fuzzel'
+    'git'
+    'ffmpeg'
+)
+
+optdepends=('midnight-ruby-git: the shell this CLI controls')
+
+makedepends=(
+    'python-build'
+    'python-installer'
+    'python-hatch'
+    'python-hatch-vcs'
+)
+
+# Same names the other CLI packages provide, so the shell's dependency on
+# caelestia-cli keeps being satisfied.
+provides=(
+    "${_pkgname}=${pkgver}"
+    'midnight-cli-git'
+    'caelestia-cli'
+    'caelestia-cli-git'
+)
+conflicts=(
+    'midnight-cli'
+    'midnight-cli-git'
+    'dim-caelestia-cli-git'
+    'caelestia-cli'
+    'caelestia-cli-git'
+)
+
+source=("${pkgname}::git+https://github.com/ChangedRuby/midnight-cli.git#branch=main")
+sha256sums=('SKIP')
+
+prepare() {
+    git -C "${srcdir}/${pkgname}" clean -dfx
+}
+
+pkgver() {
+    cd "${srcdir}/${pkgname}"
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+    cd "${srcdir}/${pkgname}"
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "${srcdir}/${pkgname}"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+
+    install -Dm644 ./completions/caelestia.fish "$pkgdir/usr/share/fish/vendor_completions.d/caelestia.fish"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

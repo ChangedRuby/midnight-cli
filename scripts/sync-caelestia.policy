@@ -1,0 +1,20 @@
+# Conflict policy for scripts/sync-caelestia.sh. One rule per line:
+#   ours   <glob>    keep midnight's version
+#   theirs <glob>    take Caelestia's version
+# Later rules win. A file with no matching rule stops the sync so it can be
+# discussed. Globs match the whole path and * also crosses directories.
+#
+# The midnight additions live in these files; keep them when Caelestia touches the same lines:
+#   src/caelestia/subcommands/screenshot.py  screenshot actions, --file/--copy/--save/--edit/...
+#   src/caelestia/subcommands/record.py      --fps / record.refreshRate
+#   src/caelestia/subcommands/search.py      `caelestia search`
+#   src/caelestia/subcommands/clipboard.py   clipboard/emoji open the shell's launcher panels
+#   src/caelestia/subcommands/emoji.py
+#   src/caelestia/subcommands/shell.py       hardware decoder injection
+#   src/caelestia/utils/wallpaper.py         video/GIF thumbnails
+#   src/caelestia/data/templates/gtk-*.css   M3 GTK 3/4 themes
+#
+# Examples (none enabled yet):
+# ours   src/caelestia/subcommands/screenshot.py
+# theirs flake.lock
+# theirs .github/*

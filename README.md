@@ -2,8 +2,31 @@
 
 The main control script for the MiDnight dotfiles.
 
-> [!WARNING]
-> This project is no longer being maintained by me. I have started work on my own rust based shell. As soon as it is publicly available, you may find it [here](https://github.com/Kiite-Org/KiiteShell).
+> [!IMPORTANT]
+> **This is a community fork that keeps the MiDnight CLI alive.**
+> The original [dim-ghub/midnight-cli](https://github.com/dim-ghub/midnight-cli) was discontinued by its author, who moved on to
+> a Rust-based shell ([KiiteShell](https://github.com/Kiite-Org/KiiteShell)). This repository,
+> [ChangedRuby/midnight-cli](https://github.com/ChangedRuby/midnight-cli), continues from the last upstream commit
+> (`e6b4900`) with the goal of keeping the CLI maintained and as current as possible with
+> [caelestia-dots/cli](https://github.com/caelestia-dots/cli). It is the companion of
+> [ChangedRuby/midnight-shell](https://github.com/ChangedRuby/midnight-shell): the shell calls this CLI.
+>
+> - **Credit:** all the features below were written by the original MiDnight CLI contributors.
+> - **Staying current:** Caelestia is merged in regularly with [`scripts/sync-caelestia.sh`](scripts/sync-caelestia.sh).
+>   Where Caelestia and MiDnight disagree on design, the MiDnight behaviour is kept.
+> - **Why not the upstream `caelestia-cli`?** The MiDnight shell relies on things it does not have, and its
+>   region screenshots, GTK theming and video wallpaper thumbnails break without them (see below).
+
+## What this fork adds over the Caelestia CLI
+
+- **Screenshots**: `--file`, `--copy`, `--save`, `--edit`, `--notify`, `--app`, `--action`, and a configurable default action
+  (`screenshot.*` in `cli.json`). The MiDnight shell's region picker originally handed its capture over through `--file`.
+- **`caelestia search`**: pick a screen region and search with it.
+- **Clipboard and emoji**: `caelestia clipboard` / `caelestia emoji` open the shell's launcher panels instead of `fuzzel`.
+- **Recording**: `--fps` and `record.refreshRate`.
+- **Wallpapers**: video and GIF wallpapers, with thumbnail extraction (`--extract-thumbs`).
+- **Hardware video decoding**: the decoder chosen in the shell's settings is applied when the shell starts.
+- **Theming**: Material 3 styled GTK 3 and GTK 4 themes, and the extra `astra` colour scheme.
 
 <details><summary id="dependencies">External dependencies</summary>
 
@@ -25,21 +48,21 @@ The main control script for the MiDnight dotfiles.
 
 ### Arch linux
 
-This CLI is avaiable from the AUR as `midnight-cli-git`.
-You can install it with an AUR helper like [`yay`](https://github.com/Jguer/yay) or manually downloading the PKGBUILD and running `makepkg -si`
+This fork is not on the AUR. Build and install it from a clone with the included scripts:
+
 ```sh
-yay -S midnight-cli-git
-```
-This CLI can also be installed (and primarily meant to) using `pkgit` package manager (available on the AUR as `pkgit-git`
-```sh
-pkgit -i https://github.com/dim-ghub/midnight-cli
+git clone https://github.com/ChangedRuby/midnight-cli.git
+cd midnight-cli
+scripts/update-cli.sh           # builds pkg/PKGBUILD and installs midnight-cli-ruby-git
+scripts/update-cli.sh --check   # only tells whether a newer commit is on origin/main
 ```
 
-> [!TIP]
-> You can also use `pkgit -qi https://github.com/dim-ghub/midnight-cli` for a quiet installation.
+The package provides `caelestia-cli`, `caelestia-cli-git` and `midnight-cli-git`, and conflicts with them, so pacman swaps
+it in place of the upstream packages. Unlike the original AUR package it has no install hook, so it installs on CachyOS
+without prompts.
 
 > [!NOTE]
-> To opt out of pkgit shell management when building or managing the shell manually, create the marker file: `~/.local/state/caelestia/shell-managed`.
+> `update-cli.sh` builds from GitHub, not from your working tree: push to `origin/main` first.
 
 ### Nix
 > [!WARNING]
