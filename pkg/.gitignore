@@ -1,0 +1,4 @@
+src/
+pkg/
+midnight-cli-ruby-git/
+*.pkg.tar.*
