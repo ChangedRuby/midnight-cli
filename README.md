@@ -71,7 +71,7 @@ without prompts.
 You can run the CLI directly via `nix run`:
 
 ```sh
-nix run github:dim-ghub/midnight-cli
+nix run github:ChangedRuby/midnight-cli
 ```
 
 Or add it to your system configuration:
@@ -82,7 +82,7 @@ Or add it to your system configuration:
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     midnight-cli = {
-      url = "github:dim-ghub/midnight-cli";
+      url = "github:ChangedRuby/midnight-cli";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -120,8 +120,8 @@ completions, copy the `completions/caelestia.fish` file to
 `/usr/share/fish/vendor_completions.d/caelestia.fish`.
 
 ```sh
-git clone https://github.com/caelestia-dots/cli.git
-cd cli
+git clone https://github.com/ChangedRuby/midnight-cli.git
+cd midnight-cli
 python -m build --wheel
 sudo python -m installer --overwrite-existing dist/*.whl
 sudo cp completions/caelestia.fish /usr/share/fish/vendor_completions.d/caelestia.fish
